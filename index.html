@@ -683,8 +683,8 @@
         if (m.k === 'staff') staffBubble(m.t, true, m.at); else bubble(m.t, m.k, true, m.at);
       });
     } else {
-      setTimeout(function () { bubble(c.greetAr || 'أهلاً بيك', 'in'); }, 250);
-      setTimeout(function () { bubble(c.greetEn || '', 'in'); }, 900);
+      setTimeout(function () { bubble((window.TLC_GREET_AR || c.greetAr) || 'أهلاً بيك', 'in'); }, 250);
+      setTimeout(function () { bubble((window.TLC_GREET_EN || c.greetEn) || '', 'in'); }, 900);
     }
   }
 
@@ -728,6 +728,8 @@
 (function () {
   var orig = window.DeskLocal;
   if (!orig) return;
+  window.TLC_GREET_AR = 'أهلاً بيك. أنا مساعد أكاديمية TLC للإنجليزي على واتساب. أقدر أقولك الكورسات المتاحة وأحجزلك اختبار تحديد المستوى المجاني في أقل من دقيقة. اسألني بالعربي أو بالإنجليزي.';
+  window.TLC_GREET_EN = 'Hello. I am the TLC English Academy assistant on WhatsApp. I can tell you about the courses and book your free placement test in under a minute. Ask me in Arabic or English.';
   var COURSES_AR = "كورسات TLC ١٤ كورس في مسارات مختلفة، ودي اللي أقدر أقولهم لك دلوقتي:\\n• الإنجليزي العام (جنرال إنجلش)\\n• تأهيل الكول سنتر\\n• المبيعات والتفاوض\\n• إنجليزي البنوك\\n• إنجليزي الأعمال\\n• التحضير للآيلتس\\n• محادثة مع مدرس أمريكي\\n• كورسات مسجلة تذاكرها في وقتك\\n\\nوالقائمة الكاملة (١٤ كورس) فريق الأكاديمية بيبعتها لك. تحب أحجزلك اختبار تحديد المستوى المجاني؟";
   var COURSES_EN = "TLC runs 14 courses across different tracks. These are the ones I can name here:\\n- General English\\n- Call-center English\\n- Sales and negotiation\\n- Banking English\\n- Business English\\n- IELTS preparation\\n- Conversation with a native American teacher\\n- Recorded courses you take at your own pace\\n\\nThe team shares the full list of 14. Shall I book your free placement test?";
   window.DeskLocal = function (body) {
