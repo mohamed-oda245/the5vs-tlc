@@ -13,7 +13,7 @@
 
   // The demo keeps its state in this browser only, but it should survive a reload:
   // a prospect who refreshes the page mid-demo should not lose the booking they just made.
-  var KEY = 'deskState.v1';
+  var KEY = 'deskState.tlc.v1';
   function restore() {
     try {
       var raw = localStorage.getItem(KEY);
